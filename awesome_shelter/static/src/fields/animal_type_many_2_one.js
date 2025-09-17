@@ -1,8 +1,6 @@
 import { registry } from "@web/core/registry";
-import { Many2OneField, buildM2OFieldDescription } from "@web/views/fields/many2one/many2one_field";
+import { Many2OneField } from "@web/views/fields/many2one/many2one_field";
 import { imageUrl } from "@web/core/utils/urls";
-
-const field = buildM2OFieldDescription(Many2OneField);
 
 class AnimalTypeManyToOne extends Many2OneField {
 
@@ -20,13 +18,12 @@ class AnimalTypeManyToOne extends Many2OneField {
 }
 
 const animalTypeManyToOne = {
-    ...field,
     component: AnimalTypeManyToOne,
-    fieldDependencies: [...field.fieldDependencies || [], { name: "pictogram", type: "image" }],
+    fieldDependencies: [{ name: "pictogram", type: "image" }],
     extractProps({options}) {
-        const props = field.extractProps(...arguments);
-        props.imageField = options.image_field;
-        return props;
+        return {
+            imageField: options.image_field,
+        };
     }
 }
 
